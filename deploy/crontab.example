@@ -1,0 +1,8 @@
+# Asia/Kolkata session. Install on the VM after setting TZ=Asia/Kolkata.
+# Paper replay only — this project will not place live orders.
+
+# Build / refresh the tape after the cash close
+45 16 * * 1-5  cd /opt/rl-options-trading-bot && . .venv/bin/activate && python scripts/fetch_data.py --prefer yahoo --max-days 0 >> logs/cron.log 2>&1
+
+# Paper-trade replay of the most recent bars at 15:20 IST (after flatten)
+20 15 * * 1-5  cd /opt/rl-options-trading-bot && . .venv/bin/activate && python scripts/paper_trade.py >> logs/cron.log 2>&1

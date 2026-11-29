@@ -1,0 +1,24 @@
+services:
+  bot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      BROKER_DRY_RUN: "true"
+    volumes:
+      - ../results:/app/results
+      - ../models:/app/models
+      - ../data/cache:/app/data/cache
+    command: ["python", "scripts/paper_trade.py"]
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../results:/app/results
+    command: ["python", "scripts/run_dashboard.py"]
