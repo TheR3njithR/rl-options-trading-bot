@@ -1,0 +1,19 @@
+{
+  "n_bars": 4800,
+  "start_equity": 500000.0,
+  "end_equity": 460995.0868838552,
+  "total_return": -0.07800982623228958,
+  "max_drawdown": -0.08252866879768661,
+  "sharpe_bar_ann": -0.6370108583786452,
+  "n_trades": 1285,
+  "win_rate": 0.36264591439688715,
+  "avg_trade_pnl": -150.94609319492037,
+  "turnover_premium": 16877769.64002592,
+  "total_charges": 98964.76908496252,
+  "profit_factor": 0.49967364749380067,
+  "algo": "ppo",
+  "n_folds": 6,
+  "mean_fold_return": -0.0784577785819069,
+  "median_fold_return": -0.07802397389903187,
+  "mean_fold_max_drawdown": -0.08068546796398285
+}
