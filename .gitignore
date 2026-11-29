@@ -152,6 +152,10 @@ activemq-data/
 .envrc
 .venv
 env/
+# The template above ignores a virtualenv folder named env/.
+# Do not ignore this project's package module of the same name.
+!src/rl_options_bot/env/
+!src/rl_options_bot/env/**
 venv/
 ENV/
 env.bak/
@@ -214,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- project (added for this course) ---
+data/cache/*
+!data/cache/.gitkeep
+models/*.zip
+models/*.pth
+results/runs/
+results/*.csv
+results/*.json
+results/*.png
+!results/.gitkeep
+!results/demo/
+.streamlit/secrets.toml
+!models/*_demo.zip

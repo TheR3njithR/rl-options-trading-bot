@@ -1,0 +1,90 @@
+# Educational defaults as of November 2026. Not financial advice.
+# Exchange rules and tax rates change — verify before doing anything live.
+
+project:
+  name: rl-options-trading-bot
+  educational_only: true
+
+market:
+  underlying: BANKNIFTY
+  yahoo_symbol: "^NSEBANK"
+  exchange_tz: Asia/Kolkata
+  session_start: "09:15"
+  session_end: "15:30"
+  flatten_time: "15:15"          # no overnight risk in this project
+  bar_minutes: 5
+  lot_size: 30
+  strike_step: 100
+  option_style: european
+  settlement: cash
+  # Monthly last Tuesday; previous trading day if that Tuesday has no bar.
+  expiry_rule: monthly_last_tuesday
+  # Current listings: no weekly BANKNIFTY options (Nov 2026).
+  weekly_listed: false
+
+rates:
+  risk_free: 0.065              # educational; not a forecast of repo
+  dividend_yield: 0.010         # rough Bank index yield stand-in
+
+iv:
+  # IV is modelled, not taken from a live chain.
+  realized_window_days: 20
+  atm_mult: 1.15                # implied usually sits a bit above realized
+  floor: 0.10
+  cap: 0.60
+  # Smile vs log-moneyness m = ln(K/S)
+  put_skew: 0.90
+  call_wing: 0.40
+
+capital:
+  starting_equity: 500000.0     # INR, educational paper capital
+  max_lots: 1
+
+costs:
+  # Educational estimates in INR / rates, labelled so we can change them.
+  # Confirm with your broker circulars; this is not tax advice.
+  as_of: "2026-11"
+  brokerage_per_order: 20.0     # typical discount-broker cap per executed order
+  stt_sell_on_premium: 0.001    # 0.10% of premium, sell side
+  stamp_duty_buy_on_premium: 0.00003
+  exchange_on_premium: 0.00053  # exchange + clearing ballpark on premium
+  sebi_on_premium: 0.000001
+  gst_on_fees: 0.18             # GST on brokerage + exchange-side charges
+  slippage_frac: 0.005          # 0.5% of mid, each way (bid/ask stand-in)
+
+risk:
+  daily_loss_limit_frac: 0.02   # 2% of start-of-day equity: flatten, no new entries today
+  kill_drawdown_frac: 0.08      # 8% from peak equity: flatten and halt the run
+  invalid_action_penalty: 0.001 # reward units, when EXIT/BUY while not allowed
+
+reward:
+  # Scale rupee PnL so typical steps are O(0.01–0.1), not 1e-5.
+  pnl_scale: 10000.0
+
+train:
+  seed: 42
+  timesteps:
+    demo: 12000
+    test: 1500
+  net_arch: [32, 32]
+  n_steps: 256
+  batch_size: 64
+  learning_rate: 0.0003
+  algo_default: ppo
+  algorithms: [dqn, ppo, a2c]
+
+backtest:
+  # Walk-forward on 5-minute bars.
+  train_bars: 2500
+  test_bars: 800
+  min_folds: 2
+  baseline: rsi_momentum      # non-RL baseline for honesty, not a sold strategy
+
+paper:
+  replay_bars: 300
+
+paths:
+  fixtures: data/fixtures
+  cache: data/cache
+  models: models
+  results: results
