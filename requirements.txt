@@ -1,0 +1,14 @@
+# Pinned to the versions used to develop the course on 29 Nov 2026.
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+torch==2.15.0
+yfinance==1.8.0
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+streamlit==1.67.0
+pyyaml==6.0.4
+python-dotenv==1.2.4
+pytest==9.2.0
+pytest-cov==7.1.0
